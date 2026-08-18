@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>SmartCash - Juros Simples</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #eef1e9;
+    font-family: Arial, sans-serif;
+}
+
+.app {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    background: #f8faf5;
+}
+
+/* CABEÇALHO */
+
+header {
+    height: 72px;
+
+    background: #08B65B;
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 20px;
+
+    gap: 16px;
+}
+
+.voltar {
+    font-size: 28px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 21px;
+}
+
+/* CONTEÚDO */
+
+.conteudo {
+    padding: 22px;
+}
+
+.titulo {
+    font-size: 25px;
+
+    font-weight: bold;
+
+    color: #202020;
+
+    margin-bottom: 5px;
+}
+
+.subtitulo {
+    color: #777;
+
+    font-size: 14px;
+
+    margin-bottom: 20px;
+}
+
+/* CAMPOS */
+
+label {
+    display: block;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    margin-top: 18px;
+
+    margin-bottom: 7px;
+}
+
+input {
+    width: 100%;
+
+    height: 50px;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 12px;
+
+    padding: 0 15px;
+
+    font-size: 16px;
+
+    background: white;
+
+    outline: none;
+}
+
+input:focus {
+    border: 2px solid #08B65B;
+}
+
+/* TAXA */
+
+.taxa {
+    position: relative;
+}
+
+.taxa input {
+    padding-right: 40px;
+}
+
+.taxa span {
+    position: absolute;
+
+    right: 15px;
+
+    top: 15px;
+
+    font-weight: bold;
+
+    color: #555;
+}
+
+/* TEMPO */
+
+.tempo {
+    display: flex;
+
+    gap: 10px;
+}
+
+.tempo input {
+    width: 65%;
+}
+
+.tempo select {
+    width: 35%;
+
+    border: 1px solid #ddd;
+
+    border-radius: 12px;
+
+    background: white;
+
+    font-size: 15px;
+
+    padding: 0 8px;
+}
+
+/* BOTÃO */
+
+button {
+    width: 100%;
+
+    height: 52px;
+
+    margin-top: 25px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background: #08B65B;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+/* RESULTADO */
+
+.resultado {
+    margin-top: 22px;
+
+    background: white;
+
+    border-radius: 17px;
+
+    padding: 20px;
+
+    box-shadow:
+    0 4px 12px rgba(0,0,0,.08);
+}
+
+.resultado h2 {
+    margin-top: 0;
+
+    color: #087F4B;
+
+    font-size: 19px;
+}
+
+.linha {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid #eeeeee;
+
+    font-size: 14px;
+}
+
+.valor {
+    color: #08B65B;
+
+    font-size: 16px;
+
+    font-weight: bold;
+}
+
+/* DICA */
+
+.dica {
+    margin-top: 18px;
+
+    padding: 15px;
+
+    border-radius: 13px;
+
+    background: #fff4c7;
+
+    color: #555;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+<header>
+
+<span class="voltar">←</span>
+
+<h1>Juros Simples</h1>
+
+</header>
+
+
+<div class="conteudo">
+
+<div class="titulo">
+
+Vamos calcular! 🧮
+
+</div>
+
+
+<div class="subtitulo">
+
+Preencha os valores abaixo.
+
+</div>
+
+
+<label>
+
+Capital inicial (C)
+
+</label>
+
+
+<input
+id="capital"
+type="number"
+placeholder="Ex.: 500"
+>
+
+
+<label>
+
+Taxa de juros (i) ao mês
+
+</label>
+
+
+<div class="taxa">
+
+<input
+id="taxa"
+type="number"
+placeholder="Ex.: 2"
+step="0.01"
+>
+
+<span>%</span>
+
+</div>
+
+
+<label>
+
+Tempo (t)
+
+</label>
+
+
+<div class="tempo">
+
+<input
+id="tempo"
+type="number"
+placeholder="Ex.: 6"
+>
+
+<select id="unidade">
+
+<option value="meses">
+
+meses
+
+</option>
+
+</select>
+
+</div>
+
+
+<button onclick="calcular()">
+
+CALCULAR
+
+</button>
+
+
+<div class="resultado">
+
+<h2>
+
+Resultado
+
+</h2>
+
+
+<div class="linha">
+
+<span>
+
+Juros (J)
+
+</span>
+
+<span
+class="valor"
+id="juros">
+
+R$ 0,00
+
+</span>
+
+</div>
+
+
+<div class="linha">
+
+<span>
+
+Montante
+
+</span>
+
+<span
+class="valor"
+id="montante">
+
+R$ 0,00
+
+</span>
+
+</div>
+
+</div>
+
+
+<div class="dica">
+
+💡 <strong>Lembre-se:</strong>
+
+Nos juros simples, os juros são calculados
+sempre sobre o capital inicial.
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function calcular() {
+
+    var capital =
+        parseFloat(
+            document.getElementById("capital").value
+        );
+
+    var taxa =
+        parseFloat(
+            document.getElementById("taxa").value
+        );
+
+    var tempo =
+        parseFloat(
+            document.getElementById("tempo").value
+        );
+
+
+    if (
+        isNaN(capital) ||
+        isNaN(taxa) ||
+        isNaN(tempo)
+    ) {
+
+        alert(
+            "Preencha todos os campos!"
+        );
+
+        return;
+
+    }
+
+
+    var juros =
+        capital *
+        (taxa / 100) *
+        tempo;
+
+
+    var montante =
+        capital + juros;
+
+
+    document.getElementById("juros").innerText =
+
+        juros.toLocaleString(
+            "pt-BR",
+            {
+                style: "currency",
+                currency: "BRL"
+            }
+        );
+
+
+    document.getElementById("montante").innerText =
+
+        montante.toLocaleString(
+            "pt-BR",
+            {
+                style: "currency",
+                currency: "BRL"
+            }
+        );
+
+}
+
+</script>
+
+
+</body>
+
+  </html>
